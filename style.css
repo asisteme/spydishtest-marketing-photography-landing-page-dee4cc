@@ -1,0 +1,285 @@
+/* ===================== VARIABLES ===================== */
+:root {
+  --bg-main: #f1f1f6;
+  --primary: #4c4c96;
+  --primary-dark: #323261;
+  --text: #222;
+  --text-light: #555;
+  --radius: 8px;
+  --max-width: 1100px;
+  --transition: 0.3s ease-in-out;
+}
+
+/* ===================== RESET ===================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg-main);
+  scroll-behavior: smooth;
+}
+img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+h1 {
+  font-size: 2.8rem;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+p,
+li {
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+/* ===================== UTILITIES ===================== */
+.container {
+  width: min(90%, var(--max-width));
+  margin-inline: auto;
+}
+.center {
+  text-align: center;
+}
+.list {
+  list-style: none;
+  margin: 1rem 0 1.5rem;
+}
+.list li {
+  padding-left: 1.5rem;
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+.list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+}
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+.btn-secondary {
+  background: #fff;
+  border: 2px solid var(--primary);
+  color: var(--primary-dark);
+}
+.btn-secondary:hover {
+  background: var(--primary);
+  color: #fff;
+}
+.large {
+  font-size: 1.125rem;
+}
+.accent {
+  color: var(--primary);
+}
+.lead {
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.small {
+  font-size: 0.875rem;
+}
+
+/* ===================== NAV ===================== */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--primary-dark);
+}
+.logo img {
+  width: 36px;
+  height: 36px;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  background: linear-gradient(
+      rgba(50, 50, 97, 0.65),
+      rgba(50, 50, 97, 0.65)
+    ),
+    url("https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1600")
+      center/cover no-repeat;
+  color: #fff;
+  padding: 4.5rem 0 6rem;
+}
+.hero-content {
+  text-align: center;
+  max-width: 680px;
+}
+.hero .subtitle {
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  color: #e2e2ff;
+}
+
+/* ===================== SECTION ===================== */
+.section {
+  padding: 4rem 0;
+}
+.alt {
+  background: #fff;
+}
+.grid-2 {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+  }
+}
+
+/* ===================== TESTIMONIALS ===================== */
+.testimonials {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 600px) {
+  .testimonials {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.card .author {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+/* ===================== CONTACT FORM ===================== */
+.contact-form {
+  margin-top: 1.5rem;
+  max-width: 500px;
+  display: grid;
+  gap: 1rem;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  font-family: inherit;
+}
+.contact-form textarea {
+  resize: vertical;
+}
+
+/* ===================== FOOTER ===================== */
+.footer {
+  background: var(--primary-dark);
+  color: #eee;
+  padding: 2rem 0 1rem;
+}
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+.footer-brand img {
+  width: 40px;
+  height: 40px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.footer-links a,
+.social a {
+  color: #eee;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-links a:hover,
+.social a:hover {
+  color: #fff;
+}
+.social {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer .small {
+  margin-top: 1.5rem;
+}
+
+/* ===================== ANIMATIONS ===================== */
+.fade-up,
+.fade-left,
+.fade-right {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: var(--transition);
+}
+.fade-left {
+  transform: translateX(-40px);
+}
+.fade-right {
+  transform: translateX(40px);
+}
+.visible {
+  opacity: 1;
+  transform: translate(0);
+}
+.delay-1 {
+  transition-delay: 0.15s;
+}
+.delay-2 {
+  transition-delay: 0.3s;
+}
